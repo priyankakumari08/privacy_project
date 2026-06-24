@@ -1,0 +1,113 @@
+/* Page Layout */
+
+body{
+font-family: Arial, sans-serif;
+background:#f4f6f9;
+margin:0;
+padding:40px;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+/* Form Design (Login/Register) */
+
+form{
+background:white;
+padding:20px;
+width:300px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+/* Input Fields */
+
+input{
+width:90%;
+padding:8px;
+margin:5px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+/* Buttons */
+
+button{
+padding:10px 20px;
+background:#4CAF50;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+margin:6px;
+font-size:14px;
+transition:0.3s;
+}
+
+button:hover{
+background:#45a049;
+}
+
+/* Dashboard Card */
+
+.container{
+background:white;
+padding:30px;
+width:650px;
+border-radius:12px;
+box-shadow:0 0 20px rgba(0,0,0,0.15);
+text-align:center;
+}
+
+/* Links */
+
+a{
+text-decoration:none;
+color:#0066cc;
+}
+
+a:hover{
+text-decoration:underline;
+}
+
+/* Notification Message */
+
+#notification{
+color:red;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+/* Login History */
+
+#loginHistory{
+margin-top:10px;
+font-weight:bold;
+color:#333;
+}
+
+/* Dark Mode */
+
+.dark{
+background:#121212;
+color:white;
+}
+
+.dark .container{
+background:#1e1e1e;
+}
+
+.dark input{
+background:#2a2a2a;
+color:white;
+border:1px solid #555;
+}
+
+.dark button{
+background:#2196F3;
+}
+
+.dark button:hover{
+background:#1976D2;
+}

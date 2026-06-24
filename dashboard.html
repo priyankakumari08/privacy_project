@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>User Privacy Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial, sans-serif;
+background:#f4f4f4;
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* Dashboard Card */
+
+.container{
+background:white;
+padding:30px;
+width:450px;
+border-radius:12px;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+/* Buttons */
+
+button{
+padding:10px 15px;
+margin:6px;
+border:none;
+border-radius:6px;
+background:#4CAF50;
+color:white;
+cursor:pointer;
+font-size:14px;
+}
+
+button:hover{
+background:#45a049;
+}
+
+/* Select */
+
+select{
+padding:6px;
+}
+
+/* Notification */
+
+.notification{
+color:red;
+font-weight:bold;
+}
+
+/* Dark Mode */
+
+.dark{
+background:#121212;
+color:white;
+}
+
+.dark .container{
+background:#1e1e1e;
+}
+
+.dark button{
+background:#2196F3;
+}
+
+.dark button:hover{
+background:#1976D2;
+}
+
+</style>
+
+</head>
+
+<body id="body">
+
+<div class="container">
+
+<h2>🔐 User Privacy Dashboard</h2>
+
+<h3 id="username"></h3>
+
+<p id="notification" class="notification"></p>
+
+<button onclick="profile()">View Profile</button>
+<button onclick="admin()">Admin Panel</button>
+<button onclick="showLoginHistory()">Login History</button>
+
+<p id="loginHistory"></p>
+
+<br>
+
+<h3>Privacy Settings</h3>
+
+<label><input type="checkbox" id="emailShare"> Share Email</label><br>
+<label><input type="checkbox" id="phoneShare"> Share Phone</label><br>
+<label><input type="checkbox" id="publicProfile"> Public Profile</label>
+
+<br><br>
+
+<h3>Privacy Level</h3>
+
+<select id="privacyLevel">
+<option value="Low">Low Privacy</option>
+<option value="Medium">Medium Privacy</option>
+<option value="High">High Privacy</option>
+</select>
+
+<br><br>
+
+<button onclick="savePrivacy()">Save Settings</button>
+
+<br><br>
+
+<button onclick="toggleDarkMode()">Toggle Dark Mode</button>
+
+<br><br>
+
+<button onclick="deleteData()">Delete My Data</button>
+
+<br><br>
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+
+/* Username */
+
+let name = localStorage.getItem("name");
+document.getElementById("username").innerHTML="Welcome "+name;
+
+/* Profile Page */
+
+function profile(){
+window.location="profile.html";
+}
+
+/* Admin Panel */
+
+function admin(){
+localStorage.setItem("notification","Admin viewed your profile");
+window.location="admin.html";
+}
+
+/* Save Privacy */
+
+function savePrivacy(){
+
+let emailShare=document.getElementById("emailShare").checked;
+let phoneShare=document.getElementById("phoneShare").checked;
+let publicProfile=document.getElementById("publicProfile").checked;
+let privacyLevel=document.getElementById("privacyLevel").value;
+
+localStorage.setItem("emailShare",emailShare);
+localStorage.setItem("phoneShare",phoneShare);
+localStorage.setItem("publicProfile",publicProfile);
+localStorage.setItem("privacyLevel",privacyLevel);
+
+alert("Privacy settings saved");
+
+}
+
+/* Login History */
+
+function showLoginHistory(){
+
+let lastLogin = localStorage.getItem("lastLogin");
+
+document.getElementById("loginHistory").innerHTML =
+"Last Login: " + lastLogin;
+
+}
+
+/* Page Load */
+
+window.onload=function(){
+
+document.getElementById("emailShare").checked = localStorage.getItem("emailShare") === "true";
+document.getElementById("phoneShare").checked = localStorage.getItem("phoneShare") === "true";
+document.getElementById("publicProfile").checked = localStorage.getItem("publicProfile") === "true";
+
+let level = localStorage.getItem("privacyLevel");
+
+if(level){
+document.getElementById("privacyLevel").value = level;
+}
+
+let lastLogin = new Date();
+localStorage.setItem("lastLogin", lastLogin);
+
+let note = localStorage.getItem("notification");
+
+if(note){
+document.getElementById("notification").innerHTML=note;
+}
+
+}
+
+/* Dark Mode */
+
+function toggleDarkMode(){
+document.getElementById("body").classList.toggle("dark");
+}
+
+/* Delete Data */
+
+function deleteData(){
+localStorage.clear();
+alert("Your data has been deleted");
+window.location="index.html";
+}
+
+/* Logout */
+
+function logout(){
+window.location="index.html";
+}
+
+</script>
+
+</body>
+</html>

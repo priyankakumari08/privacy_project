@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Forgot Password</title>
+</head>
+
+<body>
+
+<h2>Reset Password</h2>
+
+Enter your email:<br>
+<input type="email" id="email"><br><br>
+
+Enter new password:<br>
+<input type="password" id="newPassword"><br><br>
+
+<button onclick="resetPassword()">Reset Password</button>
+
+<script>
+
+function resetPassword(){
+
+let email=document.getElementById("email").value;
+let newPassword=document.getElementById("newPassword").value;
+
+let storedEmail=localStorage.getItem("email");
+
+if(email==storedEmail){
+
+localStorage.setItem("password",newPassword);
+
+alert("Password reset successful");
+
+window.location="index.html";
+
+}
+
+else{
+
+alert("Email not found");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Profile</title>
+</head>
+
+<body>
+
+<h2>User Profile</h2>
+
+<p id="name"></p>
+<p id="email"></p>
+
+<button onclick="goBack()">Back to Dashboard</button>
+
+<script>
+
+let name = localStorage.getItem("name");
+let email = localStorage.getItem("email");
+
+document.getElementById("name").innerHTML="Name: "+name;
+document.getElementById("email").innerHTML="Email: "+email;
+
+function goBack(){
+window.location="dashboard.html";
+}
+
+</script>
+
+</body>
+</html>

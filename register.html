@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+</head>
+
+<body>
+
+<h2>User Registration</h2>
+
+<form onsubmit="registerUser(event)">
+
+Name:<br>
+<input type="text" id="name"><br><br>
+
+Email:<br>
+<input type="email" id="email"><br><br>
+
+Password:<br>
+<input type="password" id="password"><br><br>
+
+<button type="submit">Register</button>
+
+</form>
+
+<script>
+
+function registerUser(event){
+event.preventDefault();
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+
+localStorage.setItem("name",name);
+localStorage.setItem("email",email);
+localStorage.setItem("password",password);
+
+alert("Registration Successful");
+
+window.location="index.html";
+
+}
+
+</script>
+
+</body>
+</html>

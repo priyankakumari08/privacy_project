@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+</head>
+
+<body>
+
+<h2>Admin Panel</h2>
+
+<h3>User Information</h3>
+
+<p id="name"></p>
+<p id="email"></p>
+
+<h3>Privacy Settings</h3>
+
+<p id="emailShare"></p>
+<p id="phoneShare"></p>
+<p id="publicProfile"></p>
+
+<button onclick="back()">Back</button>
+
+<script>
+
+document.getElementById("name").innerHTML="Name: "+localStorage.getItem("name");
+
+document.getElementById("email").innerHTML="Email: "+localStorage.getItem("email");
+
+document.getElementById("emailShare").innerHTML="Share Email: "+localStorage.getItem("emailShare");
+
+document.getElementById("phoneShare").innerHTML="Share Phone: "+localStorage.getItem("phoneShare");
+
+document.getElementById("publicProfile").innerHTML="Public Profile: "+localStorage.getItem("publicProfile");
+
+function back(){
+window.location="dashboard.html";
+}
+
+</script>
+
+</body>
+</html>
